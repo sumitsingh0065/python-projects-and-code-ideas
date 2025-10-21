@@ -1,0 +1,13 @@
+''' how to fix the code with only use decorator'''
+def string_name_decorator(company):
+    def decorator(func):
+        def wrapper(name):
+            return f"{func(name)} works at {company}"
+        return wrapper
+    return decorator
+
+@string_name_decorator("Google")
+def get_employee_name(name):
+    return name
+
+print(get_employee_name("Sumit"))
